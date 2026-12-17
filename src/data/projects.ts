@@ -4,9 +4,25 @@ export interface Project {
   tags: string[];
   github?: string;
   live?: string;
+  devpost?: string;
 }
 
 export const projects: Project[] = [
+  {
+    title: "Cyberdrive",
+    description:
+      "AR golf prototype built at HackUTD 2026. I built the mobile companion and sent swing angles from an ESP32-equipped club to the AR headset.",
+    tags: ["ESP32", "IMU", "Augmented Reality", "Mobile Development"],
+    devpost: "https://devpost.com/software/cyberdrive-6txk09",
+  },
+  {
+    title: "NMC3",
+    description:
+      "Internal AI agent orchestration platform built at HackTX 2026. I implemented persistent agent threads, role-based access, approval prompts, and file attachments backed by PostgreSQL and S3-compatible storage.",
+    tags: ["Go", "PostgreSQL", "S3", "Agent Orchestration"],
+    github: "https://github.com/khangdoan514/hacktx-2026",
+    devpost: "https://devpost.com/software/nmc3",
+  },
   {
     title: "Fundthesis",
     description:

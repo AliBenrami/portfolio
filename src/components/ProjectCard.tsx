@@ -35,6 +35,17 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
             Code
           </a>
         )}
+        {project.devpost && (
+          <a
+            href={project.devpost}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm text-apple-accent hover:underline"
+          >
+            <HiExternalLink className="w-4 h-4" />
+            Devpost
+          </a>
+        )}
         {project.live && (
           <a
             href={project.live}
