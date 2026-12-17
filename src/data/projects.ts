@@ -20,7 +20,6 @@ export const projects: Project[] = [
       "Shadcn/ui",
     ],
     github: "https://github.com/Fundthesis/Fundthesis",
-    live: "https://www.fundthesis.net",
   },
   {
     title: "Kori.Study",
