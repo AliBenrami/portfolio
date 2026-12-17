@@ -3,7 +3,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import Logo from "@/../public/logo.svg";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -21,7 +20,7 @@ export default function Navbar() {
           href="/"
           className="flex items-center hover:opacity-70 transition-opacity"
         >
-          <Image src={Logo} alt="Ali Benrami" width={25} height={25} />
+          <Image src="/logo.svg" alt="Ali Benrami" width={25} height={25} />
         </Link>
 
         <div className="flex items-center gap-8">
