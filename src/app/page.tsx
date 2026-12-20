@@ -4,15 +4,15 @@ import Hero from "@/components/Hero";
 import SkillBadge from "@/components/SkillBadge";
 import ScrollIndicator from "@/components/ScrollIndicator";
 import DoubleButton from "@/components/AnimatedButtonGroup";
-import { featuredSkills } from "@/data/resume";
+import { featuredSkills, personalInfo } from "@/data/resume";
 
 export default function Home() {
   return (
     <>
       <Hero
         title="Ali Benrami"
-        subtitle="Software Engineer"
-        description="Building digital experiences that matter. Focused on creating clean, performant, and user-friendly applications."
+        subtitle={personalInfo.title}
+        description={personalInfo.summary}
       >
         <DoubleButton buttons={[{ label: "View Projects", value: "/projects", href: "/projects" }, { label: "Get in Touch", value: "mailto:abenrami06@gmail.com", href: "mailto:abenrami06@gmail.com" }]} initialSelected="/projects" />
       </Hero>
@@ -23,7 +23,7 @@ export default function Home() {
         <div className="flex flex-col md:flex-row items-center gap-12">
           <div className="shrink-0">
             <Image
-              src="https://avatars.githubusercontent.com/u/111257593?v=4"
+              src="/profile.jpg"
               alt="Ali Benrami"
               width={180}
               height={180}
@@ -36,11 +36,7 @@ export default function Home() {
               About Me
             </h2>
             <p className="mt-4 text-lg text-apple-text-secondary leading-relaxed">
-            What really drives me is the way AI and machine learning can transform how we interact with technology. 
-            I&apos;m especially fascinated by embedded systems - there&apos;s something compelling about bringing 
-            intelligence into physical devices with real constraints. Whether I&apos;m working with NLP, building 
-            out RAG pipelines, or designing agentic architectures, what I&apos;m always chasing is that moment when 
-            something I&apos;ve built genuinely helps someone solve a problem they couldn&apos;t before.
+              I build backend services, cloud infrastructure, and applied AI systems, with a particular interest in software that interacts with physical devices. At UT Dallas, I directed the Artificial Intelligence Mentorship program in Fall 2026 and previously mentored a team developing an AI-powered financial analytics project.
             </p>
           </div>
         </div>
@@ -54,6 +50,13 @@ export default function Home() {
               <SkillBadge key={skill.name} name={skill.name} icon={skill.icon} />
             ))}
           </div>
+        </div>
+
+        <div className="mt-12">
+          <h3 className="text-xl font-semibold text-apple-text mb-3">Homelab</h3>
+          <p className="text-apple-text-secondary leading-relaxed">
+            I run a Proxmox server and use Tailscale for remote access. My lab is a place to learn containerization, virtualization, and networking; Kubernetes is a future experiment.
+          </p>
         </div>
 
         <div className="mt-12 flex flex-wrap gap-4">

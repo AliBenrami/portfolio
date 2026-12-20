@@ -22,3 +22,12 @@ describe("resume data", () => {
     expect(featuredSkills.length).toBeGreaterThan(0);
   });
 });
+
+describe("current career information", () => {
+  it("distinguishes incoming employment from completed internship and mentorship", () => {
+    expect(experiences.find((e) => e.role === "Incoming Specialist Programmer")?.duration).toBe("Incoming");
+    expect(experiences.find((e) => e.role === "Software Engineering Intern")?.duration).toBe("Summer 2026");
+    expect(experiences.find((e) => e.role === "Director")?.duration).toBe("Fall 2026");
+    expect(personalInfo.summary).toContain("May 2027");
+  });
+});

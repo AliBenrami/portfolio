@@ -12,9 +12,16 @@ import {
   SiFastapi,
   SiPrisma,
   SiElectron,
+  SiGo,
+  SiCplusplus,
+  SiLinux,
+  SiProxmox,
+  SiTailscale,
+  SiRaspberrypi,
+  SiEspressif,
 } from "react-icons/si";
 import { HiMail, HiGlobeAlt } from "react-icons/hi";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaLinkedin, FaJava, FaAws } from "react-icons/fa";
 
 export interface PersonalInfo {
   name: string;
@@ -59,9 +66,9 @@ export interface EducationInfo {
 
 export const personalInfo: PersonalInfo = {
   name: "Ali Benrami",
-  title: "Software Engineer",
+  title: "Software Engineer | Backend & Systems",
   summary:
-    "Building digital experiences that matter. Passionate about AI, machine learning, and creating clean, performant applications that solve real problems.",
+    "Computer Science student at UT Dallas, graduating May 2027. I build backend systems, cloud infrastructure, applied AI, and software for connected devices.",
   contactLinks: [
     {
       label: "Email",
@@ -87,30 +94,51 @@ export const personalInfo: PersonalInfo = {
 };
 
 export const highlights: Highlight[] = [
-  { value: "2+", label: "Years Experience" },
-  { value: "3+", label: "Projects Shipped" },
+  { value: "2027", label: "Expected Graduation" },
+  { value: "2026", label: "AIM Director" },
   { value: "1st", label: "Place HackUTD" },
   { value: "3rd", label: "Place AIM Night" },
 ];
 
 export const experiences: Experience[] = [
   {
+    role: "Incoming Specialist Programmer",
+    company: "Infosys",
+    duration: "Incoming",
+    description: ["Accepted a full-time software engineering role following graduation."],
+  },
+  {
+    role: "Software Engineering Intern",
+    company: "Infosys",
+    duration: "Summer 2026",
+    description: ["Worked on robotics and cloud-connected software. Project implementation details are not published."],
+  },
+  {
+    role: "Director",
+    company: "Artificial Intelligence Mentorship, UT Dallas",
+    duration: "Fall 2026",
+    description: [
+      "Coordinated the mentorship program and technical project milestones.",
+      "Established reproducible Docker-based project submission and build validation requirements.",
+    ],
+  },
+  {
     role: "Software Engineer & NLP Engineer",
     company: "Kori - HackUTD Winner",
     duration: "2025",
     description: [
-      "Built the complete software stack for Kori—an AI-powered focus and productivity platform that won first place at HackUTD",
+      "Built the complete software stack for Kori, an AI-powered focus and productivity platform that won first place at HackUTD",
       "Developed Electron + Express.js interface and backend, React Native mobile app, and sensor integration (BME280, microphone, camera modules)",
       "Integrated Gemini API for emotion and environment-driven insights to help users optimize study efficiency",
       "Created real-time data collection system tracking sound, temperature, air quality, and emotional cues via Raspberry Pi",
     ],
   },
   {
-    role: "Technical Mentor & Lead Architect",
-    company: "FundThesis - AIM Night 3rd Place",
-    duration: "2025",
+    role: "Technical Co-Mentor",
+    company: "Fundthesis - Artificial Intelligence Mentorship",
+    duration: "Fall 2025",
     description: [
-      "Led a team of 6 developers over 10 weeks to build FundThesis—a web app simplifying stock investing for retail investors using NLP and forecasting",
+      "Mentored a team of 6 developers over 10 weeks to build Fundthesis, a web app simplifying stock investing for retail investors using NLP and forecasting",
       "Architected the complete backend infrastructure and NLP pipeline, mapping out system design and technical roadmap",
       "Designed the frontend vision and user experience, guiding the team through implementation of sentiment analysis using FinBERT",
       "Mentored team members on web scraping with Finance news APIs and RSS feeds, achieving 3rd place victory at AIM Night",
@@ -122,6 +150,9 @@ export const skills: SkillsData = {
   languages: [
     { name: "TypeScript", icon: SiTypescript },
     { name: "Python", icon: SiPython },
+    { name: "Go", icon: SiGo },
+    { name: "C/C++", icon: SiCplusplus },
+    { name: "Java", icon: FaJava },
   ],
   frameworks: [
     { name: "React", icon: SiReact },
@@ -136,23 +167,30 @@ export const skills: SkillsData = {
     { name: "Prisma", icon: SiPrisma },
     { name: "Docker", icon: SiDocker },
     { name: "Git", icon: SiGit },
+    { name: "AWS", icon: FaAws },
+    { name: "Linux", icon: SiLinux },
+    { name: "Proxmox", icon: SiProxmox },
+    { name: "Tailscale", icon: SiTailscale },
+    { name: "Raspberry Pi", icon: SiRaspberrypi },
+    { name: "ESP32", icon: SiEspressif },
   ],
 };
 
 export const featuredSkills: Skill[] = [
-  { name: "TypeScript", icon: SiTypescript },
-  { name: "React", icon: SiReact },
-  { name: "Next.js", icon: SiNextdotjs },
-  { name: "Node.js", icon: SiNodedotjs },
   { name: "Python", icon: SiPython },
+  { name: "Go", icon: SiGo },
+  { name: "TypeScript", icon: SiTypescript },
+  { name: "FastAPI", icon: SiFastapi },
   { name: "PostgreSQL", icon: SiPostgresql },
-  { name: "Tailwind CSS", icon: SiTailwindcss },
-  { name: "Git", icon: SiGit },
+  { name: "Docker", icon: SiDocker },
+  { name: "AWS", icon: FaAws },
+  { name: "Linux", icon: SiLinux },
+  { name: "ESP32", icon: SiEspressif },
 ];
 
 export const education: EducationInfo = {
   degree: "Bachelor's Degree in Computer Science",
   school: "University of Texas at Dallas",
-  year: "2027",
-  details: "Focused on AI/ML and software engineering",
+  year: "May 2027",
+  details: "Focused on backend systems, applied AI, and software engineering",
 };

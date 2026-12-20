@@ -130,7 +130,7 @@ export default function ResumePage() {
             Want the PDF?
           </h2>
           <p className="mt-4 text-apple-text-secondary">
-            Download my resume for your records.
+            The web résumé above has the latest experience. The PDF is an earlier version.
           </p>
           <div className="mt-8">
             <Button

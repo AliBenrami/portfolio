@@ -1,51 +1,33 @@
 # Ali Benrami's Portfolio
 
-This portfolio is built with [Next.js](https://nextjs.org), showcasing my projects and professional experience.
+Personal portfolio built with Next.js, TypeScript, and Tailwind CSS, focused on backend systems, infrastructure, applied AI, and embedded projects.
 
-## Getting Started
+Production: https://alibenrami.com
 
-Run the development server:
+## Development
+
+Use Node.js 22 or 24 and npm.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the portfolio.
+Open http://localhost:3000. Project and experience content is maintained in `src/data/projects.ts` and `src/data/resume.ts`. Only add public project links and approved internship information. The existing PDF résumé is an earlier version; replace it with a reviewed copy before treating it as current.
 
-## Features
-
-- Modern responsive design
-- Project showcase
-- Skills and experience section
-- Contact information
-- Built with Next.js and TypeScript
-
-## Testing
-
-Install dependencies and run the Jest test suite:
+## Verify changes
 
 ```bash
-npm install
-npm test
+npm ci
+npm run typecheck
+npm run lint
+npm test -- --runInBand
+npm run build
+npm run test:smoke
 ```
 
-## Technologies
-
-- [Next.js](https://nextjs.org) - React framework
-- [TypeScript](https://www.typescriptlang.org/) - Type safety
-- [Tailwind CSS](https://tailwindcss.com) - Styling
-- [Geist Font](https://vercel.com/font) - Typography
+GitHub Actions verifies these checks on pull requests and pushes to main on Node 22 and 24. The production smoke test starts the built app and verifies the main routes, assets, and expected content. Review the Vercel preview on mobile and desktop, check console errors and external links, then merge only after review.
 
 ## Deployment
 
-Deployed on [Vercel](https://vercel.com) at [portfolio-url.com](https://portfolio-url.com)
-
-## Contact
-
-Feel free to reach out at [abenrami06@gmail.com](mailto:abenrami06@gmail.com)
+Vercel hosts the site. Feature branches should use preview deployments. Production changes require review and approval before merging to main.

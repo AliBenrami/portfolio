@@ -12,6 +12,7 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, className }: ProjectCardProps) {
   return (
     <Card className={`flex flex-col ${className ?? ""}`}>
+      <p className="mb-2 text-xs font-medium text-apple-text-secondary">{project.status}</p>
       <h3 className="text-xl font-semibold text-apple-text">{project.title}</h3>
       <p className="mt-3 text-apple-text-secondary text-sm leading-relaxed flex-grow">
         {project.description}
@@ -23,7 +24,18 @@ export default function ProjectCard({ project, className }: ProjectCardProps) {
         ))}
       </div>
 
-      <div className="mt-6 flex gap-3">
+      {project.study && (
+        <details className="mt-5 text-sm text-apple-text-secondary">
+          <summary className="cursor-pointer font-medium text-apple-accent">Engineering details</summary>
+          <dl className="mt-3 space-y-3">
+            <div><dt className="font-semibold text-apple-text">Contribution</dt><dd>{project.study.contribution}</dd></div>
+            <div><dt className="font-semibold text-apple-text">Architecture</dt><dd>{project.study.architecture}</dd></div>
+            <div><dt className="font-semibold text-apple-text">Engineering trade-off</dt><dd>{project.study.tradeoff}</dd></div>
+          </dl>
+        </details>
+      )}
+
+      <div className="mt-6 flex flex-wrap gap-3">
         {project.github && (
           <a
             href={project.github}
