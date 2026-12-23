@@ -1,4 +1,4 @@
-import { additionalProjects, featuredProjects, projects } from "@/data/projects";
+import { featuredProjects, projects } from "@/data/projects";
 
 describe("projects data", () => {
   it("has unique URL-safe project IDs and complete content", () => {
@@ -18,20 +18,21 @@ describe("projects data", () => {
     }
   });
 
-  it("features the core engineering work and keeps older work separate", () => {
-    expect(featuredProjects.map(({ id }) => id)).toEqual(expect.arrayContaining([
-      "robotics-internship", "cyberdrive", "nmc3", "kori", "asktemoc", "fundthesis", "adaptive-calendar",
-    ]));
-    expect(additionalProjects.length).toBeGreaterThan(0);
-    expect([...featuredProjects, ...additionalProjects]).toHaveLength(projects.length);
-    expect(additionalProjects.every((p) => !p.featured)).toBe(true);
+  it("curates exactly the four strongest public projects", () => {
+    expect(featuredProjects.map(({ id }) => id)).toEqual([
+      "cyberdrive", "nmc3", "kori", "asktemoc",
+    ]);
+    expect(featuredProjects).toEqual(projects);
+    expect(projects.every((project) => !!project.github || !!project.devpost)).toBe(true);
   });
 
-  it("labels unfinished work and avoids exposing private internship links", () => {
-    expect(projects.find((p) => p.id === "adaptive-calendar")?.status).toBe("In development");
-    const internship = projects.find((p) => p.id === "robotics-internship");
-    expect(internship?.github).toBeUndefined();
-    expect(internship?.live).toBeUndefined();
-    expect(internship?.devpost).toBeUndefined();
+  it("uses precise award wording and the current AskTemoc repository stack", () => {
+    const kori = projects.find((project) => project.id === "kori");
+    expect(kori?.description).toContain("Best Use of Gemini API by MLH");
+    expect(kori?.devpost).toBe("https://devpost.com/software/kori");
+    const asktemoc = projects.find((project) => project.id === "asktemoc");
+    expect(asktemoc?.tags).toContain("ChromaDB");
+    expect(asktemoc?.tags).not.toContain("Pinecone");
+    expect(asktemoc?.github).toBe("https://github.com/davis118/AskTemoc_Backend");
   });
 });

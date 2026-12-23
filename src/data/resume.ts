@@ -96,7 +96,7 @@ export const personalInfo: PersonalInfo = {
 export const highlights: Highlight[] = [
   { value: "2027", label: "Expected Graduation" },
   { value: "2026", label: "AIM Director" },
-  { value: "1st", label: "Place HackUTD" },
+  { value: "Gemini", label: "MLH API Award · HackUTD 2025" },
   { value: "3rd", label: "Place AIM Night" },
 ];
 
@@ -124,10 +124,10 @@ export const experiences: Experience[] = [
   },
   {
     role: "Software Engineer & NLP Engineer",
-    company: "Kori - HackUTD Winner",
+    company: "Kori - HackUTD 2025",
     duration: "2025",
     description: [
-      "Built the complete software stack for Kori, an AI-powered focus and productivity platform that won first place at HackUTD",
+      "Built Kori with Hasnain Niazi, Khoa Bùi Mình, and Emil Draganov. Won Best Use of Gemini API by MLH at HackUTD 2025.",
       "Developed Electron + Express.js interface and backend, React Native mobile app, and sensor integration (BME280, microphone, camera modules)",
       "Integrated Gemini API for emotion and environment-driven insights to help users optimize study efficiency",
       "Created real-time data collection system tracking sound, temperature, air quality, and emotional cues via Raspberry Pi",

@@ -20,7 +20,7 @@ try {
   assert(ready, "Production server did not become ready");
   for (const [path, expected] of [
     ["/", ["Backend &amp; Systems", "May 2027", "Homelab"]],
-    ["/projects", ["Cyberdrive", "NMC3", "Kori.Study", "Adaptive Calendar Assistant", "Additional projects"]],
+    ["/projects", ["Cyberdrive", "NMC3", "Kori.Study", "AskTemoc", "Best Use of Gemini API by MLH", "ChromaDB"]],
     ["/resume", ["Incoming Specialist Programmer", "Software Engineering Intern", "Director"]],
     ["/robots.txt", ["sitemap"]],
     ["/sitemap.xml", ["/projects", "/resume"]],
@@ -29,6 +29,11 @@ try {
     assert.equal(response.status, 200, path);
     const body = await response.text();
     for (const keyword of expected) assert(body.includes(keyword), `${path} missing ${keyword}`);
+    if (path === "/projects") {
+      for (const retired of ["RagTimeAPI", "YFDashboard", "Adsett", "Adaptive Calendar Assistant", "Additional projects", "Fundthesis"]) {
+        assert(!body.includes(retired), `/projects unexpectedly contains ${retired}`);
+      }
+    }
     console.log(`PASS ${path}`);
   }
   const pdf = await fetch(origin + "/resume.pdf");
