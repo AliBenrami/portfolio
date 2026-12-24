@@ -22,3 +22,15 @@ describe("resume data", () => {
     expect(featuredSkills.length).toBeGreaterThan(0);
   });
 });
+
+describe("current career information", () => {
+  it("distinguishes incoming employment from completed internship and mentorship", () => {
+    expect(experiences.find((e) => e.role === "Incoming Specialist Programmer")?.duration).toBe("Incoming");
+    expect(experiences.find((e) => e.role === "Software Engineering Intern")?.duration).toBe("Summer 2026");
+    expect(experiences.find((e) => e.role === "Director")?.duration).toBe("Fall 2026");
+    expect(personalInfo.summary).toContain("May 2027");
+    expect(experiences.find((e) => e.company.includes("Kori"))?.description.join(" ")).toContain("Best Use of Gemini API by MLH");
+    expect(highlights.some((h) => h.label.includes("MLH API Award"))).toBe(true);
+    expect(experiences.some((e) => e.company.includes("Fundthesis"))).toBe(true);
+  });
+});

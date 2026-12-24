@@ -6,7 +6,7 @@ import Navbar from "@/components/Navbar";
 export const metadata: Metadata = {
   title: "Ali Benrami | Software Engineer",
   description:
-    "Software Engineer building digital experiences that matter.",
+    "UT Dallas computer science student focused on backend systems, cloud infrastructure, applied AI, and embedded devices.",
 };
 
 export default function RootLayout({
